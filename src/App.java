@@ -1,5 +1,5 @@
 import java.sql.*;
-import java.util.Scanner; 
+import java.util.Scanner;
 
 public class App {
     static Connection con;
@@ -10,10 +10,10 @@ public class App {
     public static void main(String[] args) throws Exception {
 
         Class.forName("com.mysql.cj.jdbc.Driver");
-        
+
         con = DriverManager.getConnection(
-            "jdbc:mysql://localhost:3306/atm_machine", "root", 
-            "root");
+                "jdbc:mysql://localhost:3306/atm_machine", "root",
+                "root");
 
         System.out.println("Connection Establish");
 
@@ -35,24 +35,30 @@ public class App {
             String choice = sc.nextLine();
 
             switch (choice) {
-                case "1": checkBalance();
-                break;
-                case "2": withdrawCash();
-                break;
-                case "3": depositCash();
-                break;
-                case "4": changePass();
-                break;
-                case "5": sc.close();
-                return;
+                case "1":
+                    checkBalance();
+                    break;
+                case "2":
+                    withdrawCash();
+                    break;
+                case "3":
+                    depositCash();
+                    break;
+                case "4":
+                    changePass();
+                    break;
+                case "5":
+                    sc.close();
+                    return;
 
-                default: System.out.println("Enter Correct Option");
-                break;
-            } 
-        }//loop end
-    }//main method end
+                default:
+                    System.out.println("Enter Correct Option");
+                    break;
+            }
+        } // loop end
+    }// main method end
 
-     static void checkBalance() throws SQLException {
+    static void checkBalance() throws SQLException {
         String sql = "SELECT Balance FROM ATM WHERE Acc_no = ? AND Pass = ?";
         try (PreparedStatement pst = con.prepareStatement(sql)) {
             pst.setInt(1, acc);
